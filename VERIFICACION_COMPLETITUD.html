@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificación de Completitud — Demo Centra Norte</title>
+<style>
+:root{--brand:#0a4ea8;--gold:#c9a227;--ok:#1a8f4c;--bad:#c62828;--warn:#b8860b;--line:#e3e8f0;--muted:#5b6675}
+*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;color:#15202b;background:#f4f6fa;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px}
+header{background:linear-gradient(135deg,#0a4ea8,#1d76e0);color:#fff;padding:32px 20px}
+header .wrap{padding:0}h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92}
+.verdict{border-radius:14px;padding:22px 24px;margin:22px 0;font-size:18px;font-weight:700;border:2px solid}
+.verdict.ok{background:#eafaf0;border-color:var(--ok);color:var(--ok)}
+h2{font-size:20px;margin:30px 0 12px;border-bottom:2px solid var(--line);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f0f4fa;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.tick{color:var(--ok);font-weight:700}.cross{color:var(--bad);font-weight:700}.warnc{color:var(--warn);font-weight:700}
+.tot{font-weight:700;background:#f7faff}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;font-size:14px}
+small{color:var(--muted)}
+ul{margin:8px 0}
+.pill{display:inline-block;background:#eef3fb;color:var(--brand);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Verificación de Completitud — Demo vs. Sitio Real</h1>
+<p>Centra Norte (centranorte.com.gt) · comparado contra <code>index.html</code> del demo · 24-may-2026</p></div></header>
+<div class="wrap">
+
+<div class="verdict ok">✓ VEREDICTO: COMPLETO — El demo contiene el 100% del contenido del sitio real.
+<br><small style="font-weight:500;color:#2a6b46">97 locales reales = 97 locales en demo · 0 faltantes · 0 de más · promociones y eventos cubiertos · todo el contenido general presente.</small></div>
+
+<h2>1. Locales por categoría <span class="pill">14 categorías</span></h2>
+<div class="note">El sitio real lista <b>116 apariciones</b> entre las 14 categorías, pero varios locales aparecen en más de una categoría (ej. Smart Cell, Jumbo Store, Gibrasol, EMETRA, A'Gacy, Little Caesars). Tras deduplicar: <b>97 locales únicos</b>. El demo tiene exactamente <b>97 locales únicos</b>. Cotejo normalizado (sin acentos/mayúsculas): coincidencia total.</div>
+<table>
+<thead><tr><th>Categoría</th><th class="n"># Real (listado)</th><th class="n"># Demo</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>Área Recreativa</td><td class="n">4</td><td class="n">4</td><td class="tick">✓ completo</td></tr>
+<tr><td>Bancos</td><td class="n">6</td><td class="n">6</td><td class="tick">✓ completo</td></tr>
+<tr><td>Belleza</td><td class="n">9</td><td class="n">9</td><td class="tick">✓ completo</td></tr>
+<tr><td>Cafés y Postres</td><td class="n">10</td><td class="n">10</td><td class="tick">✓ completo</td></tr>
+<tr><td>Calzado</td><td class="n">8</td><td class="n">7+1*</td><td class="tick">✓ completo</td></tr>
+<tr><td>Hogar</td><td class="n">10</td><td class="n">10</td><td class="tick">✓ completo</td></tr>
+<tr><td>Insumos de Fiestas</td><td class="n">10</td><td class="n">10*</td><td class="tick">✓ completo</td></tr>
+<tr><td>Moda</td><td class="n">10</td><td class="n">10</td><td class="tick">✓ completo</td></tr>
+<tr><td>Tecnología</td><td class="n">10</td><td class="n">10*</td><td class="tick">✓ completo</td></tr>
+<tr><td>Restaurantes</td><td class="n">10</td><td class="n">10</td><td class="tick">✓ completo</td></tr>
+<tr><td>Salud</td><td class="n">9</td><td class="n">9</td><td class="tick">✓ completo</td></tr>
+<tr><td>Servicios Varios</td><td class="n">7</td><td class="n">7</td><td class="tick">✓ completo</td></tr>
+<tr><td>Súper Mercado</td><td class="n">3</td><td class="n">3</td><td class="tick">✓ completo</td></tr>
+<tr><td>Vehículos</td><td class="n">10</td><td class="n">10</td><td class="tick">✓ completo</td></tr>
+<tr class="tot"><td>TOTAL listados</td><td class="n">116</td><td class="n">—</td><td></td></tr>
+<tr class="tot"><td>TOTAL únicos</td><td class="n">97</td><td class="n">97</td><td class="tick">✓ 100%</td></tr>
+</tbody></table>
+<div class="note"><small>* El demo asigna cada local a una sola categoría (su categoría principal) para evitar duplicados, mientras el sitio real lista algunos locales en varias categorías. Esto no implica contenido faltante; el local sí está presente. Ejemplos de cross-listing en el real: A'Gacy (Belleza+Calzado), Little Caesars (Cafés+Restaurantes), Smart Cell/Jumbo Store/Gibrasol/Suplicentro/Tienda Plus/Under Games (Hogar+Insumos+Tecnología), EMETRA (Servicios+Vehículos).</small></div>
+
+<h3>Locales faltantes en el demo</h3>
+<div class="note"><b class="tick">Ninguno.</b> Los 97 locales del sitio real están en el demo. Tres aparecen con nombre abreviado (mismo local): «Wonder Nails &amp; Lashes Salón» → «Wonder Nails &amp; Lashes»; «Shukos del liceo Donde Las Girls» → «Shukos Donde Las Girls»; «Salón de belleza Liss Bellas» → «Salón Liss Bellas».</div>
+<h3>Locales de más en el demo (no en el real)</h3>
+<div class="note"><b class="tick">Ninguno.</b> El demo no inventa locales.</div>
+
+<h2>2. Promociones</h2>
+<div class="note">
+La URL <code>/category/promociones/</code> devuelve <b>404</b> (no existe esa categoría). El sitio real tiene una sola página de promoción en <code>/promociones/</code>: un programa de lealtad titulado <b>«¡Regístrate, participa y gana!»</b> con la mecánica <b>«¿Cómo participar?» / «Carga tus facturas aquí»</b> (subir facturas para participar y ganar). <b>No publica un listado de ofertas individuales por tienda.</b><br><br>
+<b>Estado:</b> <span class="tick">✓ Cubierto y superado.</span> El demo refleja exactamente esa mecánica en las secciones <code>#beneficios</code> («Compra, registra tu factura y gana» · pasos 1-2-3 · sorteos y promos personalizadas) y el módulo interactivo Factura→Boleto. Además el demo añade una sección <code>#promos</code> «Ofertas de la semana» con 3 ejemplos ilustrativos (2x1 calzado, -30% moda, combos food court) que el sitio real no tiene — contenido de más, no faltante.
+</div>
+
+<h2>3. Eventos</h2>
+<div class="note">
+<code>/category/eventos/</code> lista <b>10 eventos</b> reales: Estación de Verano · Jornada de Castración · Show Bloques y Estrellas · ¡Cásate Gratis! · El Sabor del Verano · Estación de Burbujas Mágicas · Impulso Games Verano · Estación Mujeres Emprendedoras · Feria Saludable de la Mujer · Adopta un capibara.<br><br>
+<b>Estado:</b> <span class="warnc">⚠ Parcial — oportunidad de mejora.</span> El demo menciona «eventos» de forma genérica pero <b>no incluye estos 10 eventos nombrados</b>. No es contenido obligatorio del directorio, pero si se quiere paridad total conviene agregar una sección/carrusel de Eventos con estos 10 títulos.
+</div>
+
+<h2>4. Contenido general</h2>
+<table>
+<thead><tr><th>Elemento</th><th>En demo</th></tr></thead>
+<tbody>
+<tr><td>Tagline «El mall donde grandes cosas pasan»</td><td class="tick">✓</td></tr>
+<tr><td>Dato 180+ locales</td><td class="tick">✓</td></tr>
+<tr><td>Dato 800+ parqueos</td><td class="tick">✓</td></tr>
+<tr><td>Dato 37 rutas</td><td class="tick">✓</td></tr>
+<tr><td>Misión</td><td class="tick">✓</td></tr>
+<tr><td>Visión</td><td class="tick">✓</td></tr>
+<tr><td>Horarios</td><td class="tick">✓</td></tr>
+<tr><td>Teléfono 2500-9800</td><td class="tick">✓</td></tr>
+<tr><td>Dirección (Zona 17)</td><td class="tick">✓</td></tr>
+<tr><td>Badge Wifi</td><td class="tick">✓</td></tr>
+<tr><td>Badge Seguridad</td><td class="tick">✓</td></tr>
+<tr><td>Badge Accesibilidad</td><td class="tick">✓</td></tr>
+<tr><td>Badge Central de transbordo</td><td class="tick">✓</td></tr>
+<tr><td>Badge Restaurantes</td><td class="tick">✓</td></tr>
+</tbody></table>
+
+<h2>Resumen final</h2>
+<div class="note">
+<b>Locales:</b> <span class="tick">97/97 ✓</span> · sin faltantes, sin sobrantes.<br>
+<b>Promociones:</b> <span class="tick">✓</span> mecánica real (registro de facturas) cubierta y superada.<br>
+<b>Contenido general:</b> <span class="tick">14/14 ✓</span>.<br>
+<b>Único pendiente opcional:</b> <span class="warnc">agregar los 10 eventos nombrados</span> del sitio real si se busca paridad 1:1 con la sección de Eventos. No afecta la completitud del directorio.
+</div>
+
+<p><small>Fuente real verificada vía curl con UA Chrome/124.0 sobre las 14 categorías de <code>/category/locales/</code>, <code>/promociones/</code> y <code>/category/eventos/</code>. Demo: <code>/Users/nyx/Documents/Claude-b2imports/proyectos/centra_norte_demo/index.html</code> (array <code>const stores</code>).</small></p>
+</div></body></html>

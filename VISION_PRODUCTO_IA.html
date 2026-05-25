@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centra Norte · Visión de producto + IA</title>
+<style>
+  :root{--bg:#0b0f17;--panel:#141b27;--panel2:#1c2535;--border:#2b3647;--txt:#eaf0f8;--muted:#9aa7b8;--ok:#3fb950;--warn:#e3b341;--blue:#58a6ff;--gold:#f0a92b;--pink:#f778ba;--green:#2ea043}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg)}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 24px 80px}
+  header{text-align:center;padding:30px 0 18px;border-bottom:1px solid var(--border)}
+  .kicker{color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  h1{font-size:34px;margin:.25em 0 .15em;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;max-width:640px;margin:0 auto}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:22px 0 20px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:10;border-bottom:1px solid var(--border)}
+  .tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:24px;cursor:pointer;font-size:13.5px;font-weight:600}
+  .tab.active{background:var(--gold);color:#231600;border-color:var(--gold)}
+  .panel{display:none;animation:f .25s ease}.panel.active{display:block}
+  @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{font-size:22px;margin:24px 0 12px}
+  .grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:780px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+  .card .ic{font-size:26px;margin-bottom:8px}
+  .card h3{font-size:16px;margin-bottom:5px}.card p{font-size:13.5px;color:var(--muted)}
+  .card.gold{border-left:4px solid var(--gold)}.card.blue{border-left:4px solid var(--blue)}.card.ok{border-left:4px solid var(--ok)}.card.pink{border-left:4px solid var(--pink)}
+  .done{color:var(--ok);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .next{color:var(--gold);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--blue)}
+  .phase{display:flex;gap:14px;margin:14px 0;align-items:flex-start}
+  .phase .n{flex:0 0 44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0a4ea8,#1d76e0);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .phase .b{flex:1}.phase .b h3{font-size:16px}.phase .b p{font-size:13.5px;color:var(--muted)}
+  .big{background:linear-gradient(120deg,#141b27,#0a3a78);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin:14px 0}
+  footer{margin-top:34px;border-top:1px solid var(--border);padding-top:14px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Centra Norte × Cables / Cookie</div>
+    <h1>De folleto digital a plataforma con IA</h1>
+    <div class="sub">Lo que ya construimos, las features de clase mundial que siguen, y cómo la IA potencia cada aspecto del mall.</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-t="ya">✅ Ya construido</button>
+    <button class="tab" data-t="antes">📊 Antes vs Ahora</button>
+    <button class="tab" data-t="world">🌎 Clase mundial</button>
+    <button class="tab" data-t="ia">🤖 IA en todo</button>
+    <button class="tab" data-t="road">🗺️ Roadmap</button>
+    <button class="tab" data-t="valor">💰 Valor</button>
+  </div>
+
+  <!-- YA -->
+  <section class="panel active" id="ya">
+    <h2>Lo que ya construimos (vs. su sitio actual)</h2>
+    <div class="grid g3">
+      <div class="card ok"><div class="ic">🔎</div><span class="done">Listo</span><h3>Directorio inteligente</h3><p>97 locales reales con logo, búsqueda y filtro por 14 categorías. Su sitio: logos sueltos sin buscar.</p></div>
+      <div class="card ok"><div class="ic">🏪</div><span class="done">Listo</span><h3>Perfil por tienda</h3><p>Logo, descripción, ubicación, horario y redes. Base para landing por local.</p></div>
+      <div class="card ok"><div class="ic">💬</div><span class="done">Listo</span><h3>Asistente IA 24/7</h3><p>Responde sobre tiendas, rutas, ofertas, parqueo. Su sitio: no tiene.</p></div>
+      <div class="card ok"><div class="ic">🧾</div><span class="done">Listo</span><h3>Factura → premio (OCR)</h3><p>Foto → OCR lee monto y tienda → QR al correo. Mecánica real Q200.</p></div>
+      <div class="card ok"><div class="ic">🚌</div><span class="done">Listo</span><h3>Terminal activa + mapa</h3><p>Destinos reales clicables al mapa + parqueos/TAS. Su sitio: sección vacía.</p></div>
+      <div class="card ok"><div class="ic">📱</div><span class="done">Listo</span><h3>Feed de redes + cómo llegar</h3><p>FB/IG/TikTok + botón a Google/Apple/Waze. Landing de renta de locales.</p></div>
+    </div>
+  </section>
+
+  <!-- ANTES VS AHORA -->
+  <section class="panel" id="antes">
+    <h2>Antes vs. Ahora</h2>
+    <p style="color:var(--muted);margin-bottom:8px">El antes es el sitio actual de Centra Norte. El ahora es lo que construimos.</p>
+    <table>
+      <tr><th>Elemento</th><th>🔴 Antes</th><th>🟢 Ahora</th></tr>
+      <tr><td><b>Directorio de tiendas</b></td><td>Logos sueltos por categoría, sin buscar</td><td>97 locales con logo + buscador + filtro por 14 categorías</td></tr>
+      <tr><td><b>Buscar una tienda</b></td><td>No se puede</td><td>Búsqueda instantánea por nombre o categoría</td></tr>
+      <tr><td><b>Perfil de cada local</b></td><td>Página pobre y desordenada</td><td>Perfil limpio: logo, descripción, ubicación, horario, redes</td></tr>
+      <tr><td><b>Asistente / chatbot</b></td><td>No tiene</td><td>Asistente IA 24/7 (tiendas, rutas, ofertas, parqueo)</td></tr>
+      <tr><td><b>Terminal de buses</b></td><td>Sección casi vacía</td><td>Activa: destinos al mapa + parqueos/TAS + operadores</td></tr>
+      <tr><td><b>Eventos y actividades</b></td><td>Galería de flyers sin orden</td><td>Eventos + actividades recurrentes, organizados</td></tr>
+      <tr><td><b>Programa de facturas</b></td><td>Instrucciones estáticas</td><td>Interactivo: foto → OCR → QR al correo (Q200)</td></tr>
+      <tr><td><b>Feed de redes</b></td><td>Solo íconos a FB/IG</td><td>Últimos posts de FB / IG / TikTok embebidos</td></tr>
+      <tr><td><b>Cómo llegar</b></td><td>Dirección de texto</td><td>Mapa + botones a Google / Apple / Waze</td></tr>
+      <tr><td><b>Renta de locales</b></td><td>Sin presencia</td><td>Landing dedicado + popup de contacto</td></tr>
+      <tr><td><b>Diseño / UX</b></td><td>Plantilla WordPress básica</td><td>Moderno, responsive, marca consistente</td></tr>
+      <tr><td><b>Datos / inteligencia</b></td><td>Nula</td><td>Base para medir el embudo (tráfico → compra)</td></tr>
+    </table>
+    <div class="card gold" style="margin-top:14px">💡 <b>En una frase:</b> pasamos de un <b>folleto digital</b> a una <b>plataforma</b> — que busca, asiste, convierte y mide.</div>
+  </section>
+
+  <!-- WORLD -->
+  <section class="panel" id="world">
+    <h2>Lo que hacen los mejores del mundo — y que proponemos</h2>
+    <table>
+      <tr><th>Feature</th><th>Quién lo hace</th><th>Para Centra Norte</th></tr>
+      <tr><td><b>Mapa interno / wayfinding</b></td><td>Mall of America, Westfield</td><td>Mapa 3D del mall con "cómo llegar" a cada tienda y andén</td></tr>
+      <tr><td><b>"Te texteo el mapa"</b></td><td>Mall of America</td><td>El kiosco/web te manda la ruta al celular por WhatsApp</td></tr>
+      <tr><td><b>Buscador de producto</b></td><td>Simon (Simon Search)</td><td>"¿quién vende tenis?" → te lista las tiendas que lo tienen</td></tr>
+      <tr><td><b>"Arma tu visita"</b></td><td>Westfield</td><td>El cliente arma lista + ruta por las tiendas que quiere</td></tr>
+      <tr><td><b>Blue-dot indoor</b></td><td>Simon</td><td>Ubicación en vivo dentro del mall (fase avanzada)</td></tr>
+      <tr><td><b>App / PWA + lealtad</b></td><td>Westfield, Simon</td><td>App con cartera de cupones, parking y wayfinding</td></tr>
+      <tr><td><b>Updates en tiempo real</b></td><td>Mall of America</td><td>Eventos, promos y aperturas en vivo</td></tr>
+    </table>
+    <div class="card gold" style="margin-top:14px">🎯 <b>El diferenciador de Centra Norte:</b> ninguno de esos malls tiene una <b>terminal de transbordo</b>. El modelo <b>Ekinaka (Japón)</b> + estas features = capturar el tránsito cautivo y convertirlo en compras. Nadie en la región lo hace.</div>
+  </section>
+
+  <!-- IA -->
+  <section class="panel" id="ia">
+    <h2>Cómo la IA potencia CADA aspecto</h2>
+
+    <div class="big"><b>👥 Para el cliente</b></div>
+    <div class="grid g2">
+      <div class="card blue"><h3>🗣️ Asistente IA</h3><p>Conversacional 24/7 (web + WhatsApp): tiendas, rutas, ofertas, "¿dónde como?".</p></div>
+      <div class="card blue"><h3>🔍 Búsqueda semántica</h3><p>Busca por necesidad ("regalo para mi mamá", "tenis") no solo por nombre.</p></div>
+      <div class="card blue"><h3>🎯 Personalización</h3><p>Ofertas y recomendaciones según lo que compras (desde tus facturas).</p></div>
+      <div class="card blue"><h3>🧾 OCR de facturas</h3><p>Lee la factura, valida, evita duplicados y entrega premios automáticos.</p></div>
+    </div>
+
+    <div class="big" style="margin-top:18px"><b>⚙️ Para la operación</b></div>
+    <div class="grid g2">
+      <div class="card pink"><h3>📹 Analítica de flujo (visión)</h3><p>Con el CCTV + IA: conteo de gente, dwell-time, heatmaps de recorrido. <b>Anónimo.</b></p></div>
+      <div class="card pink"><h3>🔮 Predicción de afluencia</h3><p>Predice días/horas pico para staffing, seguridad y energía.</p></div>
+      <div class="card pink"><h3>🚨 Detección de incidentes</h3><p>Alertas de aglomeración, filas, o eventos inusuales en tiempo real.</p></div>
+      <div class="card pink"><h3>🚌 Terminal en tiempo real</h3><p>Rutas/horarios en vivo + ofertas geolocalizadas por andén.</p></div>
+    </div>
+
+    <div class="big" style="margin-top:18px"><b>💼 Para el negocio</b></div>
+    <div class="grid g2">
+      <div class="card gold"><h3>📊 Embudo tráfico × ventas</h3><p>Cruza flujo (cámaras) con facturas → ve por primera vez: pasa → entra → compra.</p></div>
+      <div class="card gold"><h3>🏬 Optimización de leasing</h3><p>"Tráfico medido" para fijar rentas por valor (+hasta 20%, McKinsey).</p></div>
+      <div class="card gold"><h3>📣 Retail Media Network</h3><p>Vender pantallas y ofertas dirigidas a las marcas → ingreso nuevo.</p></div>
+      <div class="card gold"><h3>🔁 Recompra / churn</h3><p>"No ha vuelto en 60 días → cupón" automático.</p></div>
+    </div>
+
+    <div class="big" style="margin-top:18px"><b>📣 Para marketing y contenido</b></div>
+    <div class="grid g2">
+      <div class="card ok"><h3>✍️ Motor de contenido + SEO</h3><p>Blog y SEO programático: página por categoría, destino de bus y tienda → indexar en Google en todos los temas.</p></div>
+      <div class="card ok"><h3>📱 Redes automatizadas</h3><p>Generación y programación de contenido para FB/IG/TikTok.</p></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="panel" id="road">
+    <h2>Roadmap por fases</h2>
+    <p style="color:var(--muted);margin-bottom:8px">Un camino claro, de lo que ya funciona a lo más avanzado. Cada fase se construye sobre la anterior.</p>
+    <div class="phase"><div class="n">1</div><div class="b"><h3>Fundación digital · ahora</h3><p>El sitio que ya puedes navegar: <b>directorio inteligente</b> con los 97 locales, <b>asistente IA</b>, <b>registro de facturas con OCR</b>, <b>terminal con mapa</b> y <b>renta de locales</b>. Es la base moderna sobre la que se construye todo lo demás — y reemplaza el sitio actual.</p></div></div>
+    <div class="phase"><div class="n">2</div><div class="b"><h3>Datos reales + lanzamiento</h3><p>Conectar la información <b>en vivo de cada tienda</b> (teléfono, redes, ubicación exacta nivel/local), optimizar la presencia en <b>Google Maps / Google Business</b>, y publicar en un <b>dominio propio</b>. Sumamos un <b>mapa interno del mall</b> y un <b>buscador por producto</b> ("¿quién vende tenis?"). El sitio pasa de demo a operación real.</p></div></div>
+    <div class="phase"><div class="n">3</div><div class="b"><h3>Medición · el verdadero valor</h3><p>Con las <b>cámaras que ya existen + IA</b> (de forma anónima), medimos cuánta gente pasa, entra a tiendas y cuánto se queda; y lo <b>cruzamos con las facturas</b>. Por primera vez Centra Norte ve su <b>embudo completo</b>: cuántos visitan → cuántos compran → cuánto gastan. Es la base para decidir con datos, no con corazonadas.</p></div></div>
+    <div class="phase"><div class="n">4</div><div class="b"><h3>Inteligencia y experiencia</h3><p>Con esos datos: <b>ofertas y recomendaciones personalizadas</b>, <b>lealtad desde las facturas</b>, campañas dirigidas, y predicción de afluencia para staffing y eventos. El mall <b>conoce a sus visitantes</b> y mejora su experiencia — y los locatarios venden más.</p></div></div>
+    <div class="phase"><div class="n">5</div><div class="b"><h3>Contenido, SEO y app</h3><p><b>Centro de contenido / blog</b> y <b>SEO</b> para que Centra Norte aparezca en Google en todos los temas (rutas de bus, tiendas por categoría, eventos, "qué hacer en Zona 17"). Y una <b>app / PWA</b> con mapa interno, cartera de cupones y notificaciones de promociones.</p></div></div>
+  </section>
+
+  <!-- VALOR -->
+  <section class="panel" id="valor">
+    <h2>Por qué esto vale (no es solo un sitio bonito)</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ic">📈</div><h3>+20% ingresos</h3><p>Malls con analítica avanzada (McKinsey) suben ingresos optimizando mix, layout y renta.</p></div>
+      <div class="card"><div class="ic">🏪</div><h3>Renta por valor</h3><p>"15,000 pasan por aquí cada semana" cambia la negociación con locatarios.</p></div>
+      <div class="card"><div class="ic">📣</div><h3>Ingreso nuevo</h3><p>Retail media: vender audiencia a las marcas, además de la renta.</p></div>
+    </div>
+    <div class="card gold" style="margin-top:16px">
+      💎 <b>La tesis:</b> Centra Norte deja de ser "un mall con web" y se vuelve una <b>plataforma de datos de retail con tránsito cautivo</b> — un activo defendible, escalable, y exactamente el tipo de negocio-IA que vale la pena construir. Lo desarrollamos contigo de punta a punta: lo digital, los datos y el acompañamiento estratégico.
+    </div>
+  </section>
+
+  <footer>Visión de producto · Centra Norte × Cables / Cookie · 24-may-2026 · v1 para presentación. Las features marcadas "Listo" están en el demo; el resto es roadmap propuesto.</footer>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');document.getElementById(t.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>

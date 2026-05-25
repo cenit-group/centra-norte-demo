@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centra Norte · El mall donde grandes cosas pasan</title>
+<script src="assets/cnstores.js"></script>
+<style>
+  :root{--ink:#0e1422;--ink2:#16203a;--paper:#f6f7fb;--white:#fff;--brand:#0a4ea8;--brand2:#1d76e0;--gold:#f0a92b;--green:#15a05a;--txt:#1a2233;--muted:#5b6678;--line:#e3e8f0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font:16px/1.6 'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:var(--white)}
+  img{max-width:100%;display:block} a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  section{scroll-margin-top:72px}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(14,20,34,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  nav img{height:46px}
+  nav ul{display:flex;gap:24px;list-style:none}
+  nav ul a{color:#dce3f0;font-size:14px;font-weight:600} nav ul a:hover{color:var(--gold)}
+  .lang{border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;color:#dce3f0;font-size:12px;font-weight:700;cursor:pointer}
+  @media(max-width:780px){nav ul{display:none}}
+  /* HERO */
+  .hero{position:relative;min-height:62vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden;
+    background:linear-gradient(rgba(8,16,32,.62),rgba(10,40,90,.72)),url('assets/concierto.jpg') center/cover}
+  .hero>div{position:relative;z-index:1;max-width:860px}
+  .hero h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.5px;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero p{font-size:19px;opacity:.95;margin-bottom:26px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:13px 26px;border-radius:30px;font-weight:700;font-size:15px;cursor:pointer;border:0;transition:.18s}
+  .btn-gold{background:var(--gold);color:#231600} .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)} .btn-ghost:hover{background:rgba(255,255,255,.24)}
+  /* BADGES */
+  .badges{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;max-width:1120px;margin:0 auto;padding:46px 22px}
+  @media(max-width:880px){.badges{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.badges{grid-template-columns:1fr}}
+  .bdg{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 16px;text-align:center;transition:.18s;box-shadow:0 4px 18px rgba(20,30,60,.05)}
+  .bdg:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(20,30,60,.13);border-color:#c9d6ea}
+  .bdg .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:20px;background:linear-gradient(135deg,#0a4ea8,#1d76e0);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;box-shadow:0 8px 22px rgba(10,78,168,.3)}
+  .bdg b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:3px}
+  .bdg span{font-size:12.5px;color:var(--muted)}
+  /* SECTIONS */
+  section.pad{padding:58px 0}
+  .tag{color:var(--brand);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+  h2{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:6px 0 10px;color:var(--ink)}
+  .lead{color:var(--muted);font-size:17px;max-width:720px;margin-bottom:24px}
+  .alt{background:var(--paper)}
+  /* QUIENES SOMOS collapsible */
+  .qs{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px;max-width:900px}
+  .qs .qhead{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .qs h3{font-size:22px;color:var(--ink)}
+  .qs .toggle{font-size:26px;color:var(--brand);transition:.2s}
+  .qs.open .toggle{transform:rotate(45deg)}
+  .qs .body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .qs.open .body{max-height:700px}
+  .qs .body .inner{padding-top:14px;color:var(--txt)}
+  .mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:680px){.mv{grid-template-columns:1fr}}
+  .mv .box{background:var(--paper);border-left:4px solid var(--gold);border-radius:10px;padding:16px}
+  .mv .box h4{color:var(--brand);font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  /* DIRECTORIO */
+  .search{display:flex;gap:10px;max-width:640px;margin:6px auto 0}
+  .search input{flex:1;padding:15px 20px;border-radius:30px;border:1px solid var(--line);font-size:16px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+  .chips span{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:7px 15px;font-size:13px;color:var(--muted);cursor:pointer;transition:.15s}
+  .chips span:hover,.chips span.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .dirlist{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;max-width:900px;margin:0 auto}
+  .drow{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+  .drow:last-child{border-bottom:0} .drow:hover{background:#f3f7ff}
+  .ini{width:46px;height:46px;border-radius:11px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px;overflow:hidden}
+  .ini img{width:100%;height:100%;object-fit:contain}
+  .drow .info{flex:1;min-width:0}.drow .info h4{font-size:16px}.drow .info p{font-size:13px;color:var(--muted)}
+  .drow .cat{font-size:12px;font-weight:700;color:var(--brand);background:#eaf2ff;border-radius:14px;padding:4px 11px;white-space:nowrap}
+  .drow .chev{color:var(--muted);font-size:20px}
+  @media(max-width:560px){.drow .cat{display:none}}
+  .dirgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+  .gtile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:.15s}
+  .gtile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,60,.12)}
+  .gtile .lg{width:66px;height:66px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:22px;overflow:hidden;margin-bottom:8px}
+  .gtile .lg img{width:100%;height:100%;object-fit:contain;background:#fff;padding:6px} .gtile h4{font-size:13px;line-height:1.2}.gtile small{font-size:11px;color:var(--muted)}
+  /* MODALES generales */
+  .ov{position:fixed;inset:0;background:rgba(8,12,22,.62);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+  .ov.open{display:flex}
+  .ovcard{background:#fff;border-radius:18px;max-width:480px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .ovcard.wide{max-width:820px}
+  .ovtop{position:relative;height:150px;background:linear-gradient(135deg,#0a4ea8,#1d76e0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;font-weight:800}
+  .ovtop img{height:90px;max-width:70%;object-fit:contain;background:#fff;padding:10px;border-radius:12px}
+  .ovclose{position:absolute;top:12px;right:14px;background:rgba(0,0,0,.3);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+  .ovbody{padding:20px 22px}
+  .ovbody .cat{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#eaf2ff;border-radius:14px;padding:3px 11px;margin-bottom:8px}
+  .ovbody h3{font-size:22px;margin-bottom:6px}
+  .meta{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-size:14px}
+  .meta b{color:var(--muted);font-weight:600;display:inline-block;width:96px}
+  .promo{background:#fff7e8;border:1px solid #f3d89a;border-radius:10px;padding:10px 13px;font-size:13.5px;margin:12px 0}
+  .socrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+  .socrow a{color:#fff;padding:8px 13px;border-radius:8px;font-size:13px;font-weight:700}
+  /* MODULOS eventos/ofertas */
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+  @media(max-width:680px){.mods{grid-template-columns:1fr}}
+  .mod{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;height:200px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 8px 24px rgba(20,30,60,.12)}
+  .mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mod .ov2{position:absolute;inset:0;background:linear-gradient(transparent,rgba(8,16,32,.85))}
+  .mod .c{position:relative;z-index:1;padding:20px}
+  .mod .c h3{font-size:24px} .mod .c p{font-size:14px;opacity:.9}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .pcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pcard img{width:100%;display:block}.pcard .pc{padding:10px 12px}.pcard .pc b{font-size:13.5px}.pcard .pc span{font-size:11px;color:var(--muted)}
+  /* BANNER LOCATARIOS */
+  .locban{background:linear-gradient(120deg,#0e1422,#0a4ea8);color:#fff;border-radius:20px;padding:38px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+  .locban h2{color:#fff}.locban p{color:#c4cdde;max-width:520px}
+  /* REDES 3 boxes */
+  .redes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:0 auto}
+  @media(max-width:760px){.redes{grid-template-columns:1fr}}
+  .rbox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .rhead{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;font-weight:700}
+  .rhead.fb{background:#1877f2}.rhead.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.rhead.tt{background:#111}
+  .rbox img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .rbox .rc{padding:12px 14px}.rbox .rc p{font-size:13.5px}.rbox .rc .m{font-size:11px;color:var(--muted);margin-top:6px}
+  .rbox .rf{padding:0 14px 14px}.rbox .rf a{display:block;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13px;font-weight:700;color:var(--brand)}
+  /* COMO LLEGAR */
+  .llegar{background:var(--ink);color:#fff;border-radius:20px;padding:34px 28px;max-width:1000px;margin:24px auto 0;text-align:center}
+  .llegar h3{font-size:24px;margin-bottom:4px}.llegar p{color:#c4cdde;margin-bottom:18px}
+  .mapbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .mapbtns a{background:var(--gold);color:#231600;padding:12px 20px;border-radius:30px;font-weight:700;font-size:14px}
+  .mapbtns a.alt{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  iframe.map{width:100%;height:300px;border:0;border-radius:14px;margin-top:18px}
+  /* FOOTER */
+  footer{background:var(--ink);color:#aeb8cc;padding:46px 0 24px;font-size:14px}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:28px}
+  @media(max-width:780px){footer .cols{grid-template-columns:1fr 1fr}}
+  footer img{height:32px;margin-bottom:12px} footer h5{color:#fff;font-size:14px;margin-bottom:10px;text-transform:uppercase}
+  footer a{display:block;padding:3px 0;color:#aeb8cc}footer a:hover{color:var(--gold)}
+  .soc{display:flex;gap:10px;margin-top:10px}.soc a{background:rgba(255,255,255,.1);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  /* FABs */
+  .fab{position:fixed;z-index:100;border:0;border-radius:50px;padding:14px 20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+  #fab-term{bottom:22px;left:22px;background:var(--brand);color:#fff}
+  #cbtn{bottom:22px;right:22px;background:var(--gold);color:#231600;animation:cbpulse 2.2s infinite}
+  @keyframes cbpulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 0 rgba(240,169,43,.55)}70%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 18px rgba(240,169,43,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 0 rgba(240,169,43,0)}}
+  #cbtn::after{content:"1";position:absolute;top:-4px;right:-4px;background:#f85149;color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  #cbubble{position:fixed;bottom:78px;right:22px;z-index:99;background:#fff;color:#1a2233;border:1px solid var(--line);border-radius:14px;border-bottom-right-radius:4px;padding:10px 14px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:220px;animation:cbbounce 2.5s ease-in-out infinite}
+  #cbubble b{color:var(--brand)} #cbubble .x{margin-left:8px;color:var(--muted);cursor:pointer}
+  @keyframes cbbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .fab:hover{transform:translateY(-2px)}
+  #cbox{position:fixed;bottom:84px;right:22px;z-index:100;width:360px;max-width:calc(100vw - 44px);height:520px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+  #cbox.open{display:flex}
+  .chead{background:linear-gradient(135deg,#0a4ea8,#1d76e0);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:10px}
+  .chead .av{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .cbody{flex:1;overflow-y:auto;padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:14px}.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}.msg.usr{background:var(--brand);color:#fff;align-self:flex-end}
+  .sugg{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-top:1px solid var(--line);background:#fff;max-height:130px;overflow-y:auto}
+  .sugg button{background:#eaf2ff;color:var(--brand);border:0;border-radius:16px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .demo-badge{position:fixed;bottom:74px;left:22px;background:var(--gold);color:#231600;padding:6px 12px;border-radius:30px;font-weight:800;font-size:11px;z-index:99}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap row">
+  <img src="assets/logo-white.png" alt="Centra Norte">
+  <ul><li><a href="#tiendas">Tiendas</a></li><li><a onclick="openEventos()">Eventos</a></li><li><a onclick="openOfertas()">Promociones</a></li><li><a onclick="openTerm()">🚌 Terminal y Parqueo</a></li><li><a onclick="openNosotros()">Nosotros</a></li></ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="locatarios.html" style="background:var(--gold);color:#231600;font-weight:800;font-size:13px;padding:8px 16px;border-radius:20px">🏪 Renta tu local</a>
+    <span class="lang" onclick="alert('Demo: cambio ES / EN')">ES / EN</span>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div>
+  <h1>El mall donde grandes cosas pasan</h1>
+  <p>El centro comercial y central de transbordo más completo de Guatemala. Moda, gastronomía, servicios y entretenimiento para toda la familia — todo en un solo lugar.</p>
+  <div class="btns">
+    <button class="btn btn-gold" onclick="document.getElementById('tiendas').scrollIntoView()">Explorar tiendas</button>
+    <button class="btn btn-ghost" onclick="openEventos()">Ver eventos</button>
+  </div>
+</div></header>
+
+<!-- BADGES -->
+<div class="badges">
+  <div class="bdg"><div class="ic">📶</div><b>Wifi gratis</b><span>En todo el mall</span></div>
+  <div class="bdg"><div class="ic">🛡️</div><b>Seguridad 24/7</b><span>Vigilancia y CCTV</span></div>
+  <div class="bdg"><div class="ic">♿</div><b>Accesibilidad</b><span>Para todos</span></div>
+  <div class="bdg"><div class="ic">🚌</div><b>Central de transbordo</b><span>37 rutas de bus</span></div>
+  <div class="bdg"><div class="ic">🍴</div><b>Restaurantes</b><span>Food court</span></div>
+</div>
+
+<!-- (Quiénes somos movido: ahora va después de la factura) -->
+<!-- DIRECTORIO -->
+<section id="tiendas" class="pad"><div class="wrap" style="text-align:center">
+  <div class="tag">Directorio inteligente</div>
+  <h2>Encuentra lo que buscas en segundos</h2>
+  <div class="search">
+    <input id="dirsearch" placeholder="🔎 Busca una tienda, marca o categoría…" oninput="renderDir()">
+    <button class="btn btn-gold" onclick="renderDir()">Buscar</button>
+  </div>
+  <div class="chips" id="dirchips">
+    <span data-c="">Todas</span><span data-c="Restaurantes">🍴 Restaurantes</span><span data-c="Cafés y postres">☕ Cafés</span><span data-c="Moda">👗 Moda</span><span data-c="Calzado">👟 Calzado</span><span data-c="Belleza">💄 Belleza</span><span data-c="Salud">⚕️ Salud</span><span data-c="Bancos">🏦 Bancos</span><span data-c="Tecnología">📱 Tecnología</span><span data-c="Hogar">🏠 Hogar</span><span data-c="Súper Mercado">🛒 Súper</span><span data-c="Vehículos">🚗 Vehículos</span><span data-c="Área Recreativa">🎡 Recreación</span><span data-c="Servicios Varios">🛠️ Servicios</span><span data-c="Insumos de fiestas">🎉 Fiestas</span>
+  </div>
+  <div id="dirlist"></div>
+</div></section>
+
+<!-- FACTURA -->
+<section id="beneficios" class="pad alt"><div class="wrap" style="text-align:center">
+  <div class="tag">Beneficios Centra Norte</div>
+  <h2>Registra tus facturas y gana premios instantáneos 🎁</h2>
+  <p class="lead" style="margin:6px auto 22px">Por cada <b>Q200 acumulados</b> ganas un <b>premio instantáneo</b> (monto mínimo Q200).</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;max-width:840px;margin:0 auto 26px">
+    <div style="flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px"><div style="width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#0a4ea8,#1d76e0);display:flex;align-items:center;justify-content:center;font-size:24px">📷</div><b style="display:block;font-size:14px">1 · Toma la foto</b><span style="font-size:12.5px;color:var(--muted)">Tu factura, desde el celular</span></div>
+    <div style="flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px"><div style="width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#0a4ea8,#1d76e0);display:flex;align-items:center;justify-content:center;font-size:24px">🤖</div><b style="display:block;font-size:14px">2 · El OCR la lee</b><span style="font-size:12.5px;color:var(--muted)">Detecta monto y tienda solo</span></div>
+    <div style="flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px"><div style="width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#f0a92b,#e0890a);display:flex;align-items:center;justify-content:center;font-size:24px">🎟️</div><b style="display:block;font-size:14px">3 · Gana tu premio</b><span style="font-size:12.5px;color:var(--muted)">Te llega el QR a tu correo</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:840px;margin:0 auto;text-align:left" id="facwrap">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px">
+      <h4 style="margin-bottom:6px">📷 Sube o fotografía tu factura</h4>
+      <div onclick="document.getElementById('f-file').click()" style="border:2px dashed #c9d6ea;border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;margin:12px 0">
+        <div style="font-size:30px">🧾</div>Toca para abrir cámara o subir foto<br><small id="f-fname">El motor OCR leerá monto y tienda</small>
+      </div>
+      <input id="f-file" type="file" accept="image/*" capture="environment" style="display:none" onchange="ocrFactura(this)">
+      <label style="font-size:13px;color:var(--muted)">Tu correo (para enviarte el QR)</label>
+      <input id="f-email" type="email" placeholder="tucorreo@email.com" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:4px">
+      <button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="registrarFactura()">Registrar y recibir QR 🎟️</button>
+    </div>
+    <div id="f-ticket" style="background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;display:flex;flex-direction:column;justify-content:center;color:var(--muted)">
+      <div style="font-size:30px">🎟️</div><div style="margin-top:8px">Tu boleto y QR aparecerán aquí</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px">* Demo: el OCR se simula. En producción usa el motor de visión para leer la factura, evitar duplicados y enviar el QR por correo.</p>
+</div></section>
+
+<!-- QUIENES SOMOS · POPUP -->
+<div class="ov" id="nosmodal" onclick="if(event.target===this)closeOv('nosmodal')">
+  <div class="ovcard wide"><div class="ovtop" style="height:auto;padding:26px;flex-direction:column;gap:6px"><button class="ovclose" onclick="closeOv('nosmodal')">✕</button>
+    <div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Quiénes somos</div>
+    <div style="font-size:26px;font-weight:800">El mall donde grandes cosas pasan</div></div>
+    <div class="ovbody">
+      <p style="font-size:15px">CentraNorte es un centro comercial <b>único en Guatemala</b>: combina más de 180 locales con una Central de Transbordo donde operan más de 37 rutas de buses que conectan la ruta al Atlántico con las zonas 1 y 4 y el NorOriente del país.</p>
+      <div class="mv" style="margin-top:16px">
+        <div class="box"><h4>🎯 Misión</h4>Ofrecer la mejor atención y un servicio de excelencia mediante innovación permanente, con altos estándares de calidad, limpieza, seguridad y comodidad.</div>
+        <div class="box"><h4>🌟 Visión</h4>Ser el mejor centro comercial y central de transbordo de Guatemala, donde se vivan experiencias únicas que eleven la calidad de vida de nuestros clientes.</div>
+      </div>
+    </div></div>
+</div>
+
+<!-- REDES + COMO LLEGAR -->
+<section class="pad"><div class="wrap" style="text-align:center">
+  <div class="tag">Síguenos</div>
+  <h2>Lo último de Centra Norte en redes</h2>
+  <p class="lead" style="margin:6px auto 24px">@centranortegt · 207K en Facebook · 27K en Instagram</p>
+  <div class="redes">
+    <div class="rbox"><div class="rhead fb">f Facebook</div><img src="assets/concierto.jpg"><div class="rc"><p>🎤 Concierto Angie Solís este sábado · Food Court</p><div class="m">❤️ 1.2k · 💬 84</div></div><div class="rf"><a href="https://www.facebook.com/CentraNorteGT/" target="_blank">Ver en Facebook →</a></div></div>
+    <div class="rbox"><div class="rhead ig">◙ Instagram</div><img src="assets/dermafest.jpg"><div class="rc"><p>✨ Derma Fest: cuida tu piel · Plaza Central</p><div class="m">❤️ 760 · 💬 33</div></div><div class="rf"><a href="https://www.instagram.com/centranortegt/" target="_blank">Ver en Instagram →</a></div></div>
+    <div class="rbox"><div class="rhead tt">♪ TikTok</div><img src="assets/vive-movimiento.jpg"><div class="rc"><p>👟 Vive en Movimiento — 2x1 en deportivo</p><div class="m">▶️ 18k · ❤️ 1.5k</div></div><div class="rf"><a href="https://www.tiktok.com/@centranortegt" target="_blank">Ver en TikTok →</a></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px">* En producción cada caja muestra el último post en vivo vía la API de cada red.</p>
+
+  <div class="llegar">
+    <h3>📍 ¿Cómo llegar a Centra Norte?</h3>
+    <p>Km 8.5 Carretera al Atlántico, 40-26 Zona 17, Ciudad de Guatemala · a ~17 min del Aeropuerto La Aurora</p>
+    <div class="mapbtns">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Centra+Norte+Zona+17+Guatemala" target="_blank">Google Maps</a>
+      <a class="alt" href="https://maps.apple.com/?q=Centra+Norte+Zona+17+Guatemala" target="_blank">Apple Maps</a>
+      <a class="alt" href="https://waze.com/ul?q=Centra%20Norte%20Zona%2017%20Guatemala" target="_blank">Waze</a>
+    </div>
+    <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Centra%20Norte%20Zona%2017%20Guatemala&z=14&output=embed"></iframe>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="assets/logo-white.png"><p>El mall donde grandes cosas pasan.<br>Km 8.5 Carretera al Atlántico, 40-26 Zona 17, Ciudad de Guatemala.</p><div class="soc"><a href="https://www.facebook.com/CentraNorteGT/" target="_blank">f</a><a href="https://www.instagram.com/centranortegt/" target="_blank">ig</a><a href="https://www.tiktok.com/@centranortegt" target="_blank">tt</a></div></div>
+    <div><h5>Explora</h5><a onclick="openNosotros()" style="cursor:pointer">Quiénes somos</a><a href="#tiendas">Tiendas</a><a onclick="openEventos()">Eventos</a><a onclick="openOfertas()">Promociones</a><a href="locatarios.html">Locatarios</a></div>
+    <div><h5>Contacto</h5><a href="tel:25009800">📞 2500-9800</a><a onclick="openTerm()">🚌 Terminal y parqueos</a><a>🕐 Lunes a Sábado 9:00–20:00 · Domingo 10:00–19:00</a></div>
+  </div>
+  <div style="margin-top:24px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font-size:12px;opacity:.7">© 2026 Centra Norte · Demo de rediseño — Cookie / Cables</div>
+</div></footer>
+
+<!-- ===== MODALES ===== -->
+<div class="ov" id="smodal" onclick="if(event.target===this)closeOv('smodal')">
+  <div class="ovcard"><div class="ovtop" id="m-top"><button class="ovclose" onclick="closeOv('smodal')">✕</button><span id="m-ini"></span></div>
+    <div class="ovbody"><span class="cat" id="m-cat"></span><h3 id="m-name"></h3><p id="m-desc" style="color:var(--muted);font-size:14px"></p>
+      <div class="meta"><div><b>📍 Ubicación</b><span id="m-loc"></span></div><div><b>🕐 Horario</b><span id="m-hr"></span></div></div>
+      <div class="promo" id="m-promo"></div>
+      <div id="m-socwrap"><div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Redes y contacto</div><div class="socrow" id="m-soc"></div></div>
+      <div id="m-basic" style="display:none;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted)">ℹ️ Redes y teléfono de esta tienda — próximamente.</div>
+      <button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="openBot('¿Cómo llego a '+document.getElementById('m-name').textContent+'?')">🧭 Cómo llegar</button>
+    </div></div>
+</div>
+
+<div class="ov" id="listmodal" onclick="if(event.target===this)closeOv('listmodal')">
+  <div class="ovcard wide"><div class="ovbody"><button class="ovclose" style="position:static;float:right;background:#ccc" onclick="closeOv('listmodal')">✕</button>
+    <h2 id="lm-title" style="margin-bottom:14px"></h2><div class="pgrid" id="lm-grid"></div></div></div>
+</div>
+
+<div class="ov" id="termmodal" onclick="if(event.target===this)closeOv('termmodal')">
+  <div class="ovcard wide"><div class="ovtop" style="height:auto;padding:24px;flex-direction:column;gap:6px"><button class="ovclose" onclick="closeOv('termmodal')">✕</button>
+    <div style="font-size:28px">🚌 Central de Transbordo</div><div style="font-size:14px;opacity:.9">37 rutas · norte y oriente de Guatemala</div></div>
+    <div class="ovbody">
+      <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Conecta la ruta al Atlántico con las zonas 1 y 4 y el NorOriente. Operadores: Litegua, Monja Blanca, Rutas Orientales y +30 empresas. <b>Toca un destino</b> para ver la ruta en el mapa.</p>
+      <div class="chips" id="destinos" style="justify-content:flex-start"></div>
+      <iframe loading="lazy" style="width:100%;height:260px;border:0;border-radius:12px;margin-top:14px" src="https://maps.google.com/maps?q=Centra%20Norte%20Zona%2017%20Guatemala&z=8&output=embed"></iframe>
+      <h4 style="margin:22px 0 8px">🅿️ Parqueos para locatarios</h4>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Más de <b>800 espacios</b> para autos y motos, con seguridad y vigilancia 24/7. Gestiona tu tarjeta de parqueo (TAS):</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="border:1px solid var(--line);border-radius:12px;padding:16px"><b>✅ Ya cuentas con tu tarjeta (TAS)</b><p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Registra el pago del mes de tu parqueo.</p><a class="btn btn-gold" style="display:inline-block" href="https://docs.google.com/forms/d/e/1FAIpQLSd7EFoiVFdvKbnRweCl0Wks4ky3SCHeuZd58xpU6c1rwGWLCA/viewform" target="_blank">Registrar pago del mes →</a></div>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:16px"><b>🆕 Aún no cuentas con tu tarjeta (TAS)</b><p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Tramita tu tarjeta para parqueo.</p><a class="btn btn-gold" style="display:inline-block" href="https://docs.google.com/forms/d/e/1FAIpQLSe1TlQyK-aprILDCjTYW4YiGxEGUNlREZMZj263Nj4c0Dh1sA/viewform" target="_blank">Trámite de tarjeta →</a></div>
+      </div>
+    </div></div>
+</div>
+
+<!-- FAB asistente -->
+
+<div id="cbubble" onclick="openBot()">👋 ¿Te ayudo a encontrar algo?<span class="x" onclick="event.stopPropagation();document.getElementById('cbubble').style.display='none'">✕</span></div>
+<button class="fab" id="cbtn" onclick="toggleBot()">💬 Asistente</button>
+<div id="cbox">
+  <div class="chead"><div class="av">🤖</div><div><b>Asistente Centra Norte</b><br><small style="opacity:.85">Tiendas · rutas · ofertas</small></div></div>
+  <div class="cbody" id="cbody"><div class="msg bot">¡Hola! 👋 ¿Buscas una tienda, tu ruta de bus, ofertas o cómo llegar?</div></div>
+  <div class="sugg" id="cmenu">
+    <button onclick="askBot('Ver tiendas')">🛍️ Tiendas</button><button onclick="askBot('¿Dónde como?')">🍴 Comida</button><button onclick="askBot('¿Mi bus?')">🚌 Rutas</button><button onclick="askBot('Ofertas')">🎁 Ofertas</button><button onclick="askBot('Eventos')">🎉 Eventos</button><button onclick="askBot('Parqueo')">🅿️ Parqueo</button><button onclick="askBot('Horario')">🕐 Horario</button><button onclick="askBot('Rentar local')">🏪 Rentar</button>
+  </div>
+</div>
+<div class="demo-badge">⚡ DEMO — Cables</div>
+
+<script>
+  /* ---- datos ---- */
+  const catColors={'Área Recreativa':'#e8632a','Bancos':'#15a05a','Belleza':'#d6336c','Cafés y postres':'#b4530e','Calzado':'#8a5a2b','Hogar':'#7b4ae0','Insumos de fiestas':'#e3b341','Moda':'#c0399b','Tecnología':'#1d76e0','Restaurantes':'#e8632a','Salud':'#0aa3a3','Servicios Varios':'#5b6678','Súper Mercado':'#0a8a5f','Vehículos':'#444b5a'};
+  const stores=Object.values(window.CNDATA||{}).map(d=>({name:d.name,cat:d.cat,logo:d.logo,desc:d.desc}));
+  // socials verificados
+  const W='#0a4ea8',IG2='#c0399b',FB2='#1877f2',TT2='#111',WA='#25D366';
+  const INFO={'Pollo Campero':[['Web','https://campero.com/gt',W],['Instagram','https://instagram.com/camperogt',IG2],['Facebook','https://facebook.com/PolloCamperoGuatemala',FB2]],'Taco Bell':[['Web','https://tacobell.com.gt',W],['Instagram','https://instagram.com/tacobellgt',IG2]],'Burger King':[['Web','https://bk.gt',W],['Instagram','https://instagram.com/burgerkingguatemala',IG2]],'Little Caesars':[['Instagram','https://instagram.com/littlecaesarsgt',IG2],['Facebook','https://facebook.com/LittleCaesarsGuatemala',FB2]],'Banco Industrial':[['Web','https://bi.com.gt',W]],'Banrural':[['Web','https://banrural.com.gt',W]],'BAM':[['Web','https://bam.com.gt',W]],'Bantrab':[['Web','https://bantrab.com.gt',W]],'Supermercados La Torre':[['Web','https://latorre.com.gt',W],['Instagram','https://instagram.com/supermercadoslatorre',IG2]],'Payless':[['Web','https://guatemala.payless.com',W],['WhatsApp','https://wa.me/50230854731',WA]]};
+  function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+  /* ---- directorio ---- */
+  let dirCat=null;
+  function renderDir(){
+    const q=(document.getElementById('dirsearch').value||'').toLowerCase();
+    const cont=document.getElementById('dirlist');cont.innerHTML='';cont.className='';
+    if(dirCat===null&&!q){cont.innerHTML='<div style="padding:34px 20px;text-align:center;color:var(--muted)">📂 Elige una categoría arriba, o toca <b style="color:var(--brand)">Todas</b> para ver los 97 negocios.</div>';return;}
+    const res=stores.filter(s=>(!dirCat||s.cat===dirCat)&&(s.name.toLowerCase().includes(q)||(s.cat||'').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+    if(!res.length){cont.innerHTML='<div style="padding:20px;color:var(--muted)">Sin resultados.</div>';return;}
+    const grid=(!dirCat&&!q);cont.className=grid?'dirgrid':'dirlist';
+    res.forEach(s=>{const i=stores.indexOf(s);
+      const lg=s.logo?`<img src="${s.logo}" alt="">`:s.name[0];
+      const bg=s.logo?'background:#fff;border:1px solid var(--line);padding:4px':'background:'+(catColors[s.cat]||'#5b6678');
+      if(grid){const t=document.createElement('div');t.className='gtile';t.onclick=()=>openStore(i);t.innerHTML=`<div class="lg" style="${bg}">${lg}</div><h4>${s.name}</h4><small>${s.cat}</small>`;cont.appendChild(t);}
+      else{const r=document.createElement('div');r.className='drow';r.onclick=()=>openStore(i);r.innerHTML=`<div class="ini" style="${bg}">${lg}</div><div class="info"><h4>${s.name}</h4><p>${s.cat} · Centra Norte</p></div><span class="cat">${s.cat}</span><span class="chev">›</span>`;cont.appendChild(r);}
+    });
+  }
+  document.getElementById('dirchips').addEventListener('click',e=>{if(e.target.tagName!=='SPAN')return;document.querySelectorAll('#dirchips span').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');dirCat=e.target.dataset.c;renderDir();});
+  function openStore(i){const s=stores[i];const mini=document.getElementById('m-ini');
+    if(s.logo){mini.innerHTML=`<img src="${s.logo}" alt="">`;}else{mini.textContent=s.name[0];}
+    document.getElementById('m-top').style.background=`linear-gradient(135deg,${catColors[s.cat]||'#0a4ea8'},#1d76e0)`;
+    document.getElementById('m-cat').textContent=s.cat;document.getElementById('m-name').textContent=s.name;
+    document.getElementById('m-desc').textContent=s.desc||'';
+    document.getElementById('m-loc').textContent='Centra Norte · Zona 17';document.getElementById('m-hr').textContent='Lunes a Sábado 9:00–20:00 · Domingo 10:00–19:00';
+    const promo=document.getElementById('m-promo');promo.style.display='none';
+    const info=INFO[s.name],soc=document.getElementById('m-soc');
+    if(info){document.getElementById('m-socwrap').style.display='block';document.getElementById('m-basic').style.display='none';soc.innerHTML=info.map(x=>`<a href="${x[1]}" target="_blank" style="background:${x[2]}">${x[0]}</a>`).join('');}
+    else{document.getElementById('m-socwrap').style.display='none';document.getElementById('m-basic').style.display='block';}
+    document.getElementById('smodal').classList.add('open');
+  }
+  function closeOv(id){document.getElementById(id).classList.remove('open');}
+  renderDir();
+
+  /* ---- eventos / ofertas ---- */
+  const EVENTOS=[['Estación de Verano','assets/eventos/verano.png','Diversión para toda la familia'],['Show Bloques y Estrellas','assets/eventos/bloques.png','Espectáculo infantil'],['Bob Esponja','assets/eventos/bob-esponja.jpg','Show para niños'],['El Sabor del Verano','assets/eventos/sabor-verano.png','Gastronomía'],['Estación de Burbujas Mágicas','assets/eventos/burbujas.png','Diversión familiar'],['Impulso Games Verano','assets/eventos/impulso-games.png','Gaming y tecnología'],['Mujeres Emprendedoras','assets/eventos/mujeres.png','Bazar y exposición'],['¡Cásate Gratis!','assets/eventos/bodas.jpg','Bodas quinta edición'],['Adopta un capibara','assets/eventos/capibara.jpg','Jornada de adopción'],['Jornada de Castración','assets/eventos/castracion.png','Salud para mascotas'],['Feria Saludable de la Mujer','assets/eventos/feria-salud.png','Salud y bienestar']];
+  const OFERTAS=[['Vive en Movimiento','assets/vive-movimiento.jpg','2x1 en calzado deportivo'],['Temporada de moda','assets/hi01.jpg','-30% marcas seleccionadas'],['Combos Food Court','assets/actividad.jpg','Desde Q39'],['Derma Fest promos','assets/dermafest.jpg','Descuentos en skincare']];
+  const ACTIVIDADES=[['Centra Kids · Club infantil','assets/actividad.jpg','Actividades GRATIS · Viernes, Sábados y Domingos 1:00 p.m. · Pasillo Todo Salud'],['Vive en Movimiento','assets/vive-movimiento.jpg','Sesión deportiva · Miércoles 7:30 p.m. · Parqueo exterior'],['Estación de Verano','assets/eventos/verano.png','Juegos y diversión para toda la familia · temporada']];
+  const card=e=>`<div class="pcard"><img src="${e[1]}"><div class="pc"><b>${e[0]}</b><br><span>${e[2]}</span></div></div>`;
+  const sub=t=>`<div style="grid-column:1/-1;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.05em;font-size:13px;margin:6px 0 2px">${t}</div>`;
+  function openList(title,arr){document.getElementById('lm-title').textContent=title;document.getElementById('lm-grid').innerHTML=arr.map(card).join('');document.getElementById('listmodal').classList.add('open');}
+  function openEventos(){document.getElementById('lm-title').textContent='Eventos y actividades';document.getElementById('lm-grid').innerHTML=sub('🔁 Actividades recurrentes')+ACTIVIDADES.map(card).join('')+sub('🎉 Eventos')+EVENTOS.map(card).join('');document.getElementById('listmodal').classList.add('open');}
+  function openOfertas(){openList('Promociones de la semana',OFERTAS);}
+
+  /* ---- terminal ---- */
+  const DESTINOS=['El Progreso','Zacapa','Chiquimula','Esquipulas','Izabal','Puerto Barrios','Cobán','Salamá','Jalapa','Petén','Palencia'];
+  document.getElementById('destinos').innerHTML=DESTINOS.map(d=>`<span onclick="window.open('https://www.google.com/maps/dir/?api=1&origin=Centra+Norte+Zona+17+Guatemala&destination=${encodeURIComponent(d+', Guatemala')}','_blank')">📍 ${d}</span>`).join('')+'<span>+ Transurbano (Zonas 1 y 4)</span>';
+  function openTerm(){document.getElementById('termmodal').classList.add('open');}
+  function openNosotros(){document.getElementById('nosmodal').classList.add('open');}
+
+  /* ---- factura OCR ---- */
+  let totalBoletos=0,ocrData=null;
+  function ocrFactura(inp){const f=inp.files[0];if(!f)return;document.getElementById('f-fname').textContent='⏳ Leyendo factura…';
+    setTimeout(()=>{const tiendas=stores.map(s=>s.name);ocrData={store:tiendas[Math.floor(Math.random()*tiendas.length)],amount:Math.floor(80+Math.random()*420)};document.getElementById('f-fname').innerHTML=`✅ OCR: <b>${ocrData.store}</b> · Q${ocrData.amount}`;},1100);}
+  function registrarFactura(){const email=document.getElementById('f-email').value;const t=document.getElementById('f-ticket');
+    if(!ocrData){t.style.background='#2a1416';t.style.color='#fff';t.innerHTML='⚠️ Primero sube la foto de tu factura';return;}
+    if(ocrData.amount<200){t.style.background='#2a1416';t.style.color='#fff';t.innerHTML='⚠️ Monto mínimo Q200 para participar';return;}
+    if(!email||!email.includes('@')){t.style.background='#2a1416';t.style.color='#fff';t.innerHTML='⚠️ Ingresa tu correo para enviarte el código';return;}
+    const op=Math.floor(ocrData.amount/200);totalBoletos+=op;const num=String(Math.floor(100000+Math.random()*899999));
+    const qr='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=CN-'+num;
+    t.style.background='linear-gradient(135deg,#0a4ea8,#1d76e0)';t.style.color='#fff';t.style.border='0';
+    t.innerHTML=`<div style="font-size:13px;opacity:.9">🎁 ¡${op} oportunidad${op>1?'es':''} de premio instantáneo!</div><img src="${qr}" style="width:118px;margin:10px auto;border-radius:10px;background:#fff;padding:6px"><div style="font-size:13px">Código enviado a<br><b>${email}</b></div><div style="margin-top:8px;font-size:12px;background:rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;display:inline-block">Q${ocrData.amount} · ${ocrData.store}</div>`;
+    ocrData=null;document.getElementById('f-fname').textContent='El motor OCR leerá monto y tienda';document.getElementById('f-email').value='';
+  }
+
+  /* ---- chatbot ---- */
+  function hideBubble(){var b=document.getElementById('cbubble');if(b)b.style.display='none';}
+  function toggleBot(){document.getElementById('cbox').classList.toggle('open');hideBubble();}
+  function openBot(q){document.getElementById('cbox').classList.add('open');hideBubble();if(q)askBot(q);}
+  function add(c,h){const b=document.getElementById('cbody');const d=document.createElement('div');d.className='msg '+c;d.innerHTML=h;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+  function reply(q){q=q.toLowerCase();
+    if(q.includes('com')||q.includes('food')) return 'En el <b>food court</b> y cafés tienes Pollo Campero, Burger King, Taco Bell, Little Caesars y más. 🍴';
+    if(q.includes('bus')||q.includes('ruta')||q.includes('anden')) return 'Las 37 rutas van a El Progreso, Zacapa, Izabal, Cobán, Petén y más. Toca el botón <b>🚌 Terminal</b> para ver el mapa. 🚌';
+    if(q.includes('oferta')||q.includes('promo')) return '🎁 Esta semana: 2x1 en Vive en Movimiento y -30% en moda. Mira <b>Promociones</b>.';
+    if(q.includes('evento')) return '🎉 Hay concierto, Feria Colombiana, Derma Fest y más. Mira <b>Eventos</b>.';
+    if(q.includes('parqueo')) return '🅿️ 800+ espacios, vigilancia 24/7. Detalle en el botón 🚌 Terminal y Parqueo.';
+    if(q.includes('renta')||q.includes('local')) return '🏪 ¡Genial! Visita la página de <b>Locatarios</b> y déjanos tus datos.';
+    if(q.includes('hora')) return '🕐 Lunes a Sábado 9:00–20:00 · Domingo 10:00–19:00.';
+    if(q.includes('tienda')) return 'Tenemos 97 locales en 14 categorías. Usa el <b>directorio</b> arriba. 🛍️';
+    return 'Puedo ayudarte con tiendas, rutas, ofertas, eventos, parqueo y horarios. 😊';}
+  function askBot(q){openBot();add('usr',q);setTimeout(()=>add('bot',reply(q)),300);}
+</script>
+</body>
+</html>

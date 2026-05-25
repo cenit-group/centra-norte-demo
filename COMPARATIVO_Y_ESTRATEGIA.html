@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centra Norte · Comparativo + Estrategia</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#2b3441;--txt:#e6edf3;--muted:#9aa7b4;--ok:#3fb950;--warn:#d29922;--err:#f85149;--blue:#58a6ff;--gold:#e3b341;--green:#2ea043;--pink:#f778ba}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg)}
+  .wrap{max-width:980px;margin:0 auto;padding:30px 24px 80px}
+  header{border-bottom:1px solid var(--border);padding-bottom:16px}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  h1{margin:.2em 0 .1em;font-size:26px}
+  .sub{color:var(--muted);font-size:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10;border-bottom:1px solid var(--border)}
+  .tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:600}
+  .tab.active{background:var(--gold);color:#241a04;border-color:var(--gold)}
+  .panel{display:none} .panel.active{display:block}
+  h2{font-size:20px;margin:22px 0 10px;border-left:3px solid var(--gold);padding-left:12px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--blue)}
+  td.old{color:#ff9b9b} td.new{color:#9becb1}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .card.gold{border-left:4px solid var(--gold)} .card.blue{border-left:4px solid var(--blue)} .card.warn{border-left:4px solid var(--warn)}
+  ol{margin:8px 0;padding-left:24px} li{margin:7px 0}
+  .sug{counter-reset:none}
+  .num{display:inline-block;background:var(--gold);color:#241a04;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:13px}
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .stat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;flex:1;min-width:120px}
+  .stat .n{font-size:24px;font-weight:800;color:var(--gold)} .stat .l{font-size:12px;color:var(--muted)}
+  .flag{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:13px;margin:3px 4px 3px 0}
+  a{color:var(--blue)}
+  footer{margin-top:30px;border-top:1px solid var(--border);padding-top:14px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">🏬 Centra Norte · Cables / Cookie</div>
+    <h1>Comparativo del sitio + estrategia para superarlos</h1>
+    <div class="sub">Su sitio actual vs. el que estamos creando · 20 sugerencias · qué hacen los malls líderes del mundo · ángulo aeropuerto · 24-may-2026</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-t="comp">⚖️ Comparativo</button>
+    <button class="tab" data-t="sug">💡 20 sugerencias</button>
+    <button class="tab" data-t="intl">🌎 Qué hacen afuera</button>
+    <button class="tab" data-t="aero">✈️ Aeropuerto y vuelos</button>
+  </div>
+
+  <!-- COMPARATIVO -->
+  <section class="panel active" id="comp">
+    <h2>Su sitio actual (WordPress) vs. el nuestro</h2>
+    <table>
+      <tr><th>Elemento</th><th>🔴 Sitio actual</th><th>🟢 El que creamos</th></tr>
+      <tr><td><b>Directorio de tiendas</b></td><td class="old">Solo logos sueltos por categoría, sin buscador</td><td class="new">Grid de logos + buscador + filtro por 14 categorías + perfil por tienda</td></tr>
+      <tr><td><b>Buscar una tienda</b></td><td class="old">No se puede buscar</td><td class="new">Búsqueda instantánea por nombre/categoría</td></tr>
+      <tr><td><b>Página de cada local</b></td><td class="old">Existe pero pobre y desordenada (U34 suelto, sin jerarquía)</td><td class="new">Perfil limpio: logo, nivel, local, horario, teléfono, redes, promo</td></tr>
+      <tr><td><b>Chatbot / asistente</b></td><td class="old">No tiene</td><td class="new">Asistente IA 24/7: tiendas, rutas, ofertas, parqueo, leasing</td></tr>
+      <tr><td><b>Terminal de buses</b></td><td class="old">Sección casi vacía, sin rutas ni horarios</td><td class="new">Sección activa + ofertas "mientras esperas tu bus" + rutas</td></tr>
+      <tr><td><b>Eventos</b></td><td class="old">Galería de flyers sin fechas</td><td class="new">Tarjetas con categoría y fecha</td></tr>
+      <tr><td><b>Feed de redes</b></td><td class="old">Solo íconos a FB/IG</td><td class="new">Ventana de feed embebida dentro del sitio</td></tr>
+      <tr><td><b>Beneficios / facturas</b></td><td class="old">"Carga tus facturas" sin contexto</td><td class="new">Flujo de lealtad de 3 pasos explicado</td></tr>
+      <tr><td><b>Diseño / UX</b></td><td class="old">Plantilla WordPress básica</td><td class="new">Moderno, responsive, jerarquía clara, marca consistente</td></tr>
+      <tr><td><b>Captura de datos</b></td><td class="old">Nula</td><td class="new">Base para medir tráfico → conversión (con facturas)</td></tr>
+    </table>
+    <div class="card gold">💡 <b>En una frase:</b> su sitio es un <b>folleto digital</b>; el nuestro es una <b>plataforma</b> — busca, convierte, asiste y mide.</div>
+  </section>
+
+  <!-- 20 SUGERENCIAS -->
+  <section class="panel" id="sug">
+    <h2>20 sugerencias para hacerlo mejor que el suyo</h2>
+    <ol class="sug">
+      <li><b>Directorio buscable con mapa interno</b> — encontrar tienda + cómo llegar.</li>
+      <li><b>Landing por local</b> (con redes, teléfono, promos) — ya tienen las páginas, hay que rehacerlas bien.</li>
+      <li><b>Asistente IA 24/7</b> en WhatsApp y web — tiendas, rutas, ofertas.</li>
+      <li><b>Activar la terminal:</b> rutas, horarios y andenes de las 37 rutas en tiempo real.</li>
+      <li><b>Ofertas "mientras esperas tu bus"</b> geolocalizadas por andén.</li>
+      <li><b>Calendario de eventos</b> con fechas, recordatorios y RSVP.</li>
+      <li><b>Programa de lealtad</b> desde la captura de facturas (perfiles + sorteos).</li>
+      <li><b>Feed de redes embebido</b> (FB/IG/TikTok) en vivo en el sitio.</li>
+      <li><b>Analítica de flujo peatonal</b> con el CCTV existente + IA.</li>
+      <li><b>Cruce tráfico × facturas</b> = ver el embudo (entra → compra) por primera vez.</li>
+      <li><b>Optimizar Google Business Profile</b> (posts, fotos, reseñas gestionadas).</li>
+      <li><b>SEO local por tienda</b> — cada local indexado ("farmacia zona 17").</li>
+      <li><b>Retail Media:</b> vender pantallas/ofertas a las marcas (ingreso nuevo).</li>
+      <li><b>"Tráfico medido" a locatarios</b> para negociar renta por valor (+hasta 20%).</li>
+      <li><b>Notificaciones push</b> de promos por zona/segmento.</li>
+      <li><b>App o PWA</b> con wayfinding + parking + cartera de cupones.</li>
+      <li><b>Parqueo en tiempo real</b> (espacios libres) visible siempre.</li>
+      <li><b>Versión EN real</b> y multimoneda para turistas/diáspora.</li>
+      <li><b>Shuttle / conexión aeropuerto</b> (ver pestaña ✈️) para captar viajeros.</li>
+      <li><b>Dashboard para administración</b>: KPIs de tráfico, conversión, top tiendas, eventos.</li>
+    </ol>
+    <div class="card blue">Las <b>5 primeras</b> son quick-wins de imagen; las <b>9–14</b> son las que <b>generan dinero</b> (datos, leasing, retail media).</div>
+  </section>
+
+  <!-- INTERNACIONAL -->
+  <section class="panel" id="intl">
+    <h2>Qué hacen los malls líderes del mundo</h2>
+    <table>
+      <tr><th>Caso</th><th>Qué hacen</th></tr>
+      <tr><td>🇺🇸 <b>Westfield</b></td><td>App con wayfinding + parking + promos personalizadas. 45% de clientes la usan.</td></tr>
+      <tr><td>🇦🇪 <b>Dubai Mall</b></td><td>IA de lealtad + señalización digital que cambia por segmento + descuentos por ubicación al celular.</td></tr>
+      <tr><td>🇺🇸 <b>Mall of America</b></td><td>Ancla experiencial (parque temático) que dispara afluencia y gasto.</td></tr>
+      <tr><td>🇯🇵 <b>Ekinaka (Japón)</b></td><td>Convirtieron estaciones de tren en destinos de compra — el commuter compra sin salir. <b>Tu modelo.</b></td></tr>
+      <tr><td>🇭🇰 <b>MTR Hong Kong</b></td><td>"Más pasajeros = más compradores = más renta". Transporte + retail se alimentan.</td></tr>
+    </table>
+    <div class="stat-row">
+      <div class="stat"><div class="n">+20%</div><div class="l">ingresos con analítica avanzada (McKinsey)</div></div>
+      <div class="stat"><div class="n">+12%</div><div class="l">conversión rediseñando por dwell-time</div></div>
+      <div class="stat"><div class="n">32%</div><div class="l">conversión promedio de un mall</div></div>
+    </div>
+    <div class="card gold">🎯 <b>El ángulo único de Centra Norte:</b> es un <b>mall + central de transbordo</b> — el modelo Ekinaka/MTR ya lo tienen físicamente. Falta activarlo con IA. <b>Nadie en la región lo está explotando.</b></div>
+  </section>
+
+  <!-- AEROPUERTO -->
+  <section class="panel" id="aero">
+    <h2>Conexión con el aeropuerto y vuelos internacionales</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="n">~16 km</div><div class="l">del Aeropuerto La Aurora (GUA)</div></div>
+      <div class="stat"><div class="n">~17 min</div><div class="l">en auto</div></div>
+      <div class="stat"><div class="n">28</div><div class="l">destinos directos · 18 aerolíneas</div></div>
+      <div class="stat"><div class="n">~12</div><div class="l">países con vuelo directo a GUA</div></div>
+    </div>
+
+    <h2>Países con vuelo directo a Guatemala (GUA)</h2>
+    <p>
+      <span class="flag">🇺🇸 Estados Unidos (varias ciudades)</span>
+      <span class="flag">🇲🇽 México</span>
+      <span class="flag">🇸🇻 El Salvador</span>
+      <span class="flag">🇭🇳 Honduras</span>
+      <span class="flag">🇨🇷 Costa Rica</span>
+      <span class="flag">🇵🇦 Panamá</span>
+      <span class="flag">🇨🇴 Colombia</span>
+      <span class="flag">🇧🇿 Belice</span>
+      <span class="flag">🇪🇸 España (Madrid · Iberia)</span>
+      <span class="flag">+ Nicaragua · R. Dominicana (según temporada)</span>
+    </p>
+    <p style="font-size:13px;color:var(--muted)">Líderes: <b>Avianca, TAG Airlines y United</b>. <b>Iberia</b> es la única directa a Europa (Madrid). No hay vuelos directos a Asia, Medio Oriente ni Oceanía.</p>
+
+    <div class="card warn">
+      ⚠️ <b>Lectura honesta (importante para no sobre-prometer):</b> la terminal de Centra Norte es <b>doméstica/regional</b> (rutas al Atlántico, NorOriente, zonas 1 y 4) — <b>NO</b> es una terminal de conexión con el aeropuerto. El viajero internacional no llega "de paso" hoy.
+    </div>
+    <div class="card gold">
+      ✅ <b>Dónde SÍ hay oportunidad real:</b>
+      <ul style="margin:8px 0 0 18px">
+        <li><b>Está sobre la Carretera al Atlántico</b> — la ruta a Puerto Barrios, Río Dulce y el Caribe. Turistas y viajeros que aterrizan y van al oriente <b>pasan cerca</b>.</li>
+        <li><b>Diáspora que regresa</b> (vuelos de EE.UU.): servicios de banca, remesas, conveniencia — alto valor.</li>
+        <li><b>Shuttle aeropuerto ↔ Centra Norte</b> (17 min): posicionarlo como primera/última parada de compras y servicios.</li>
+        <li><b>Turismo:</b> versión EN real + multimoneda + paquetes para el viajero que sigue al Atlántico.</li>
+      </ul>
+    </div>
+    <div class="card blue">🧪 <b>Para validar con Faro/datos:</b> ¿cuántos de los visitantes actuales vienen del oriente del país? Si el corredor Atlántico ya les trae tráfico, el ángulo "puerta de entrada al oriente" es real y medible.</div>
+  </section>
+
+  <footer>
+    Cables / Cookie · 24-may-2026 · Fuentes: sitio Centra Norte · <a href="https://www.rome2rio.com/es/s/Guatemala-Centra-Norte/Aeropuerto-Internacional-La-Aurora-GUA">Rome2rio</a> · <a href="https://www.flightconnections.com/flights-to-guatemala-city-gua">FlightConnections</a> · McKinsey · V-Count · Nippon.com (Ekinaka)
+  </footer>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');document.getElementById(t.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
